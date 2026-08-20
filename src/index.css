@@ -1,0 +1,24 @@
+/* Making Grid */
+.pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+/* Top Parent Design */
+@media (max-width: 900px) {
+    .pricing-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Grid for Mobiles/Small Mobiles Screen */
+@media (max-width: 600px) {
+    .pricing-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 0 12px;
+    }
+}
