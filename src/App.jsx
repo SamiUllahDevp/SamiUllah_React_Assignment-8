@@ -1,6 +1,6 @@
-import React from 'react'
-import PricingSection from './components/PricingSection'
-
+// importing whole card altogether
+import PricingSection from './components/PricingSection';
+// 
 const App = () => {
   return (
     <div>

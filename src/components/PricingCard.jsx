@@ -4,12 +4,16 @@ import "../stylingFolder/cardPage.css";
 import {plansDetail} from "../constantData/plansData.js"
 //importing icon for feature
 import { LuCircleCheck } from "react-icons/lu";
-// 
+// StateContext API
+import { StateContext } from "../contextAPI/StateContext.js";
+// useContext Hook
+import { useContext } from "react";
 const PricingCard = ({planData, children}) => {
   let {
     plan_id,
     plan_title,
-    plan_price,
+    month_plan_price,
+    annual_plan_price,
     plan_for,
     first_feature,
     second_feature,
@@ -19,6 +23,8 @@ const PricingCard = ({planData, children}) => {
     plan_highlight,
     button_text
   } = planData;
+  // extracting data
+  let {isMonthly} = useContext(StateContext);
  return (
  <section className='parent-card-container'  key={plan_id}>
         {/* Parent Container */}
@@ -31,7 +37,7 @@ const PricingCard = ({planData, children}) => {
               {plan_title}
             </h2>
             <h3 className="plan-price">
-              {plan_price}
+              {isMonthly ? month_plan_price : annual_plan_price}
             </h3>
             <p className="recommended-for">
               {plan_for}

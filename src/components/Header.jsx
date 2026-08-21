@@ -1,10 +1,14 @@
 import React, { useState } from 'react'
 // connecting css file
 import "../stylingFolder/headerSection.css";
-
+// useContext Hook to extract data
+import { useContext } from 'react';
+// StateContext API
+import { StateContext } from '../contextAPI/StateContext';
+// Component
 const Header = () => {
-  // useState to change monthly or annual text
-  let [isMonthly, setIsMonthly] = useState(true)
+  // extracting data
+  let {isMonthly, setIsMonthly} = useContext(StateContext);
   // function to change text to monthly or annual
   let handleClick = () => {
     setIsMonthly(isMonthly ? false : true)
